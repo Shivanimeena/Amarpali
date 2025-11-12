@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Checkout</h1>
+            <button id="theme-toggle"> Mode🌙</button>
+        </header>
+        <div class="progress-bar">
+            <div class="step" data-step="1">1</div>
+            <div class="step" data-step="2">2</div>
+            <div class="step" data-step="3">3</div>
+            <div class="step" data-step="4">4</div>
+        </div>
+        <div class="checkout-steps">
+            <!-- Step 1: Personal Details -->
+            <div class="step-content active" id="step1">
+                <h2>Personal Details</h2>
+                <form id="personal-form">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" required>
+                    <button type="button" id="next1" disabled>Next</button>
+                </form>
+            </div>
+            <!-- Step 2: Delivery Address -->
+            <div class="step-content" id="step2">
+                <h2>Delivery Address</h2>
+                <form id="address-form">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" required>
+                    <label for="city">City:</label>
+                    <input type="text" id="city" required>
+                    <label for="state">State:</label>
+                    <input type="text" id="state" required>
+                    <label for="pincode">Pincode:</label>
+                    <input type="text" id="pincode" required>
+                    <label><input type="checkbox" id="same-as-billing"> Use same as billing</label>
+                    <button type="button" id="prev2">Previous</button>
+                    <button type="button" id="next2" disabled>Next</button>
+                </form>
+            </div>
+            <!-- Step 3: Order Summary -->
+            <div class="step-content" id="step3">
+                <h2>Order Summary</h2>
+                <br>
+
+                <div class="order-items">
+                    <div class="item">
+                        <img src="./gold-ring-n1.jpg" alt=" Gold Elegance Ring">
+                        <div>
+                            <p>
+                                <strong>Aurelia Grace™ – 18K Gold Elegance Ring</strong>
+                                <br>
+                                <br>
+                                A timeless gold ring crafted from pure 18K gold with a mirror-polished finish — perfect
+                                for gifting and everyday elegance.
+                            </p>
+                            <br>
+                            <br>
+
+                            <p class="price" style="color: red; font-weight: bolder;">$499</p>
+
+                            <input type="number" class="quantity" value="1" min="1">
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="./necklash.jpg" alt="Gold Necklace">
+                        <div>
+                            <p>
+                                <strong>Aureline™ – 22K Royal Gold Necklace</strong>
+                                <br>
+                                <br>
+                                A masterpiece of fine craftsmanship, this 22K gold necklace features intricate detailing
+                                and a rich golden glow — perfect for weddings and grand occasions.
+                            </p>
+                            <br>
+                            <br>
+
+                            <p class="price" style="color: red; font-weight: bolder">$1299</p>
+
+                            <input type="number" class="quantity" value="2" min="1">
+                        </div>
+                    </div>
+
+
+                    <div class="item">
+                        <img src="./earing.jpg" alt="earing">
+                        <div>
+                            <p>
+                                <strong>Elara™ – 18K Gold Bloom Earrings</strong>
+                                <br>
+                                <br>
+                                Designed with delicate artistry, these 18K gold earrings feature a radiant floral
+                                pattern that adds a touch of timeless elegance to every look.
+                            </p>
+                            <br>
+                            <br>
+
+                            <p class="price"style="color: red; font-weight: bolder">$599</p>
+
+                            <input type="number" class="quantity" value="1" min="1">
+                        </div>
+                    </div>
+                
+
+                <div class="item">
+                    <img src="./chain.jpg" alt="Gold Chain">
+                    <div>
+                        <p>
+                        <p>
+                            <strong >AurumLink™ – 22K Classic Gold Chain</strong>
+                            <br>
+                            <br>
+                            Crafted from pure 22K gold, this elegant chain offers a flawless shine and durable design —
+                            perfect for daily wear or special occasions.<br>
+
+                        </p>
+
+                        <br>
+                        <br>
+
+                        <p class="price" style="color: red; font-weight: bolder">$799</p>
+
+                        <input type="number" class="quantity" value="1" min="1">
+                    </div>
+                     
+                </div>
+</div>
+
+             <button type="button" id="prev3">Previous</button>
+             <br>
+            <button type="button" id="next3">Next</button>
+              </div>
+            
+
+            <div class="totals">
+                <p>Subtotal: $<span id="subtotal">50</span></p>
+                <p>Tax: $<span id="tax">5</span></p>
+                <p>Total: $<span id="total">55</span></p>
+            </div>
+            
+        </div>
+        <!-- Step 4: Payment -->
+        <div class="step-content" id="step4">
+            <h2>Payment</h2>
+            <form id="payment-form">
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method">
+                  
+                    <option value="upi">UPI</option>
+                      <option value="credit">Credit Card</option>
+                    <option value="cod">Cash on Delivery</option>
+                </select>
+                <div id="card-fields" style="display: none;">
+                    <label for="card-number">Card Number:</label>
+                    <input type="text" id="card-number">
+                    <label for="expiry">Expiry:</label>
+                    <input type="text" id="expiry">
+                  
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv">
+                </div>
+                <button type="button" id="prev4">Previous</button>
+                <button type="button" id="confirm">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase.</p>
+            <button id="close-modal">Close</button>
+        </div>
+    </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
